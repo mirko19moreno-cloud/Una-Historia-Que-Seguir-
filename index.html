@@ -1,360 +1,619 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Para Jhumi · Una historia en Roma</title>
+    <meta charset="UTF-8">
 
-<style>
-* {
-    box-sizing: border-box;
-}
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1, viewport-fit=cover">
 
-body {
-    margin: 0;
-    min-height: 100vh;
-    font-family: Georgia, serif;
-    color: #fff1df;
-    background:
-        radial-gradient(ellipse at top right, #61344a, transparent 48%),
-        radial-gradient(ellipse at bottom left, #35305d, transparent 50%),
-        #100f20;
-}
+    <meta name="theme-color" content="#160f20">
 
-body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    background-image:
-        radial-gradient(1px 1px at 12% 17%, #fff5d8 90%, transparent),
-        radial-gradient(1.5px 1.5px at 61% 32%, #e8c68a 90%, transparent),
-        radial-gradient(1px 1px at 38% 78%, #fff5d8 90%, transparent);
-    background-size: 139px 173px, 211px 227px, 181px 199px;
-    opacity: .5;
-}
+    <title>Para Jhumi | Nuestra historia</title>
 
-main {
-    position: relative;
-    width: min(100%, 520px);
-    margin: auto;
-    padding: 20px 18px 26px;
-    min-height: 100svh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-}
+    <style>
 
-header {
-    display: flex;
-    justify-content: space-between;
-    color: #e8c68a;
-    font: 11px Arial, sans-serif;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    margin-bottom: 16px;
-}
+        * {
+            box-sizing: border-box;
+        }
 
-#progress {
-    display: flex;
-    gap: 4px;
-    margin-bottom: 20px;
-}
+        :root {
+            --gold: #e8c58a;
+            --cream: #fff1df;
+            --pink: #eab1bf;
+            --dark: #160f20;
+        }
 
-#progress span {
-    height: 3px;
-    flex: 1;
-    background: #ffffff25;
-    border-radius: 4px;
-}
+        html {
+            min-height: 100%;
+        }
 
-#progress .done {
-    background: #e8c68a;
-}
+        body {
+            margin: 0;
+            min-height: 100vh;
+            min-height: 100dvh;
+            color: var(--cream);
+            font-family: Georgia, "Times New Roman", serif;
 
-article {
-    border: 1px solid #e8c68a45;
-    border-radius: 24px;
-    padding: 22px 18px;
-    background: #171426d9;
-    box-shadow: 0 16px 55px #0005;
-    text-align: center;
-    overflow: hidden;
-}
+            background:
+                radial-gradient(
+                    ellipse at 90% 5%,
+                    #563047 0%,
+                    transparent 48%
+                ),
+                radial-gradient(
+                    ellipse at 5% 90%,
+                    #302548 0%,
+                    transparent 50%
+                ),
+                #160f20;
+        }
 
-.eyebrow {
-    font: 11px Arial, sans-serif;
-    letter-spacing: 3px;
-    color: #e8c68a;
-    text-transform: uppercase;
-}
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            opacity: .6;
 
-h1, h2 {
-    font-weight: normal;
-    line-height: 1.13;
-    color: #ffe1ad;
-    margin: 14px 0;
-}
+            background-image:
+                radial-gradient(
+                    1px 1px at 15% 20%,
+                    #fff2c9 90%,
+                    transparent
+                ),
+                radial-gradient(
+                    1.5px 1.5px at 65% 35%,
+                    #e8c58a 90%,
+                    transparent
+                ),
+                radial-gradient(
+                    1px 1px at 35% 75%,
+                    #fff2c9 90%,
+                    transparent
+                );
 
-h1 {
-    font-size: clamp(38px, 11vw, 62px);
-}
+            background-size:
+                157px 193px,
+                241px 263px,
+                191px 217px;
+        }
 
-h2 {
-    font-size: clamp(27px, 7vw, 39px);
-}
+        .app {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            min-height: 100vh;
+            min-height: 100dvh;
+            margin: 0 auto;
 
-p {
-    font-size: 18px;
-    line-height: 1.55;
-    margin: 12px 0;
-}
+            padding:
+                max(18px, env(safe-area-inset-top))
+                18px
+                max(18px, env(safe-area-inset-bottom));
 
-.monogram {
-    width: 96px;
-    height: 96px;
-    margin: 12px auto 20px;
-    display: grid;
-    place-items: center;
-    border: 1px solid #e8c68a;
-    border-radius: 50%;
-    box-shadow:
-        0 0 34px #e8c68a30,
-        inset 0 0 22px #e8c68a25;
-    color: #e8c68a;
-    font-size: 34px;
-    font-style: italic;
-}
+            display: flex;
+            flex-direction: column;
+        }
 
-figure {
-    margin: 15px 0 0;
-}
+        .top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
 
-.photo {
-    width: 100%;
-    height: min(49svh, 440px);
-    object-fit: contain;
-    display: block;
-    border-radius: 14px;
-    background: #0d0b16;
-}
+            color: var(--gold);
+            font-family: Arial, sans-serif;
+            font-size: 11px;
+            letter-spacing: 2px;
+        }
 
-figcaption {
-    font-size: 16px;
-    color: #e5d6d3;
-    line-height: 1.5;
-    margin-top: 12px;
-}
+        .progress {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 18px;
+        }
 
-nav {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-top: 18px;
-}
+        .progress span {
+            flex: 1;
+            height: 3px;
+            border-radius: 6px;
+            background: rgba(255,255,255,.15);
+        }
 
-button {
-    font: 15px Arial, sans-serif;
-    border: 1px solid #e8c68a80;
-    border-radius: 30px;
-    padding: 13px 18px;
-    cursor: pointer;
-    background: transparent;
-    color: #fff1df;
-}
+        .progress span.active {
+            background: var(--gold);
+            box-shadow: 0 0 8px rgba(232,197,138,.35);
+        }
 
-button.primary {
-    background: linear-gradient(120deg, #ffe2ae, #d9ac71);
-    color: #24172a;
-    font-weight: bold;
-    flex: 1;
-}
+        .stage {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
 
-button[hidden] {
-    display: none;
-}
+        .card {
+            padding: 22px 18px;
+            border: 1px solid rgba(232,197,138,.3);
+            border-radius: 24px;
+            background: rgba(25,18,36,.88);
+            box-shadow: 0 15px 50px rgba(0,0,0,.25);
+            text-align: center;
+        }
 
-footer {
-    text-align: center;
-    font: 10px Arial, sans-serif;
-    letter-spacing: 2px;
-    color: #c5b5c3;
-    margin-top: 19px;
-}
+        .label {
+            color: var(--gold);
+            font-family: Arial, sans-serif;
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
 
-.enter {
-    animation: aparecer .6s ease both;
-}
+        h1, h2 {
+            font-weight: normal;
+            color: var(--cream);
+            line-height: 1.12;
+        }
 
-@keyframes aparecer {
-    from {
-        opacity: 0;
-        transform: translateY(9px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
+        h1 {
+            font-size: clamp(42px, 12vw, 64px);
+            margin: 20px 0 14px;
+        }
 
-@media (prefers-reduced-motion: reduce) {
-    .enter {
-        animation: none;
-    }
-}
-</style>
+        h2 {
+            font-size: clamp(28px, 8vw, 40px);
+            margin: 12px 0 16px;
+        }
+
+        p {
+            font-size: 18px;
+            line-height: 1.5;
+            margin: 12px 0;
+        }
+
+        .monogram {
+            width: 110px;
+            height: 110px;
+            margin: 22px auto;
+
+            display: grid;
+            place-items: center;
+
+            border-radius: 50%;
+            border: 1px solid var(--gold);
+
+            color: var(--gold);
+            font-size: 30px;
+            font-style: italic;
+
+            box-shadow:
+                0 0 35px rgba(232,197,138,.18),
+                inset 0 0 22px rgba(232,197,138,.12);
+        }
+
+        .photo-frame {
+            margin: 0 auto;
+            padding: 5px;
+            border: 1px solid rgba(232,197,138,.4);
+            border-radius: 16px;
+            background: #100d18;
+        }
+
+        .photo {
+            display: block;
+            width: 100%;
+
+            height: 42vh;
+            height: 42svh;
+            max-height: 410px;
+
+            object-fit: contain;
+            border-radius: 11px;
+            background: #100d18;
+        }
+
+        .caption {
+            color: #ead9d7;
+            font-size: 17px;
+            line-height: 1.5;
+            margin: 16px 0 0;
+        }
+
+        .heart {
+            color: var(--pink);
+            font-size: 58px;
+            margin: 18px 0;
+            text-shadow: 0 0 25px rgba(234,177,191,.5);
+        }
+
+        .final-message {
+            font-size: clamp(22px, 6vw, 30px);
+            line-height: 1.4;
+            color: var(--cream);
+        }
+
+        .signature {
+            color: var(--gold);
+            font-style: italic;
+            margin-top: 20px;
+        }
+
+        .controls {
+            display: flex;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        button {
+            min-height: 48px;
+            border-radius: 30px;
+            padding: 12px 16px;
+
+            font-family: Arial, sans-serif;
+            font-size: 16px;
+
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+
+        .primary {
+            flex: 1;
+            border: 0;
+
+            background: linear-gradient(
+                120deg,
+                #ffe1ad,
+                #d6aa70
+            );
+
+            color: #241729;
+            font-weight: bold;
+        }
+
+        .secondary {
+            border: 1px solid rgba(232,197,138,.5);
+            background: transparent;
+            color: var(--cream);
+        }
+
+        button:active {
+            transform: scale(.97);
+        }
+
+        button:focus-visible {
+            outline: 2px solid white;
+            outline-offset: 3px;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        .footer {
+            text-align: center;
+            color: #c6b1c2;
+            font-family: Arial, sans-serif;
+            font-size: 10px;
+            letter-spacing: 2px;
+            margin-top: 18px;
+        }
+
+        .appear {
+            animation: fadeIn .5s ease both;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-height: 600px) {
+            .photo {
+                height: 35vh;
+            }
+
+            .card {
+                padding: 16px 12px;
+            }
+
+            .monogram {
+                width: 75px;
+                height: 75px;
+                margin: 12px auto;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .appear {
+                animation: none;
+            }
+        }
+
+    </style>
 </head>
 
 <body>
-<main>
 
-    <header>
-        <span>Roma · M &amp; J</span>
-        <span id="count"></span>
-    </header>
+    <main class="app">
 
-    <div id="progress"></div>
+        <div class="top">
+            <span>ROMA · M &amp; J</span>
+            <span id="counter"></span>
+        </div>
 
-    <article id="scene" aria-live="polite"></article>
+        <div class="progress" id="progress"></div>
 
-    <nav>
-        <button id="prev" type="button" hidden>← Atrás</button>
-        <button id="next" type="button" class="primary">
-            Empezar nuestra historia →
-        </button>
-    </nav>
+        <div class="stage">
 
-    <footer>UN RECUERDO PARA JHUMI</footer>
+            <section class="card" id="card"
+                     aria-live="polite">
 
-</main>
+                <div class="label">
+                    Una historia en Roma
+                </div>
 
-<script>
-const chapters = [
-    {
-        title: "Un día entre tantos",
-        text: "No estaba en nuestros planes ir al circo, pero lo inesperado muchas veces sale mejor de lo que uno planea.",
-        photo: 1
-    },
-    {l
-        title: "un momento que compartimos",
-        text: "la vez donde yo no podia sacar bien una foto, me da mucha risa y este momento se quedó conmigo.",
-        photo: 2
-    },
-    {
-        title: "mismo momento pero diferente resultado",
-        text: "Esta me gusto mas y me gusta recordar los instantes en los que simplemente estuvimos juntos.",
-        photo: 3
-    },
-    {
-        title: "Nuestras locuras",
-        text: "También me gustan esos momentos divertidos que solo nosotros entendemos.",
-        photo: 4
-    },
-    {
-        title: "Un instante nuestro",
-        text: "Hay recuerdos que no necesitan muchas palabras.",
-        photo: 5
-    },
-    {
-        title: "Un corazón entre los dos",
-        text: "La vez que hicimos un corazón con nuestras manos.",
-        photo: 6
-    },
-    {
-        title: "M y J",
-        text: "Cuando por primera vez viniste a mi casa e hicimos el cuadro. Para mí, ese detalle significa mucho.",
-        photo: 7
-    },
-    {
-        title: "Y aquí estamos",
-        text: "Después de tantas fotos y recuerdos, hay algo que todavía quiero decirte.",
-        photo: 8
-    }
-];
+                <div class="monogram">
+                    M &amp; J
+                </div>
 
-const total = chapters.length + 2;
-let step = 0;
+                <h1>Para ti, Jhumi</h1>
 
-const scene = document.getElementById("scene");
-const next = document.getElementById("next");
-const prev = document.getElementById("prev");
+                <p>
+                    Hay momentos que merecen quedarse
+                    para siempre.
+                </p>
 
-function render() {
-    document.getElementById("count").textContent =
-        String(step + 1).padStart(2, "0") + " / " + total;
+                <p>
+                    Hoy quiero recordar contigo
+                    algunos de los nuestros.
+                </p>
 
-    document.getElementById("progress").innerHTML =
-        Array.from({length: total}, (_, i) =>
-            '<span class="' + (i <= step ? 'done' : '') + '"></span>'
-        ).join("");
+            </section>
 
-    if (step === 0) {
-        scene.innerHTML = `
-            <div class="eyebrow">Una historia en Roma</div>
-            <div class="monogram">M &amp; J</div>
-            <h1>Para ti, Jhumi</h1>
-            <p>
-                Quise guardar algunos de nuestros momentos
-                en un lugar especial.
-                Hoy quiero compartirlos contigo.
-            </p>
-        `;
-    } else if (step === total - 1) {
-        scene.innerHTML = `
-            <div class="eyebrow">Altare della Patria</div>
-            <div class="monogram">♥</div>
-            <h2>Solo falta una cosa…</h2>
-            <p>
-                Jhumi, después de todas estas fotos
-                y recuerdos, solo falta que te des
-                la vuelta y me escuches.
-            </p>
-        `;
-    } else {
-        const c = chapters[step - 1];
-        const filename =
-            "foto-" + String(c.photo).padStart(2, "0") + ".jpg";
+        </div>
 
-        scene.innerHTML = `
-            <div class="eyebrow">
-                Recuerdo ${String(step).padStart(2, "0")}
-            </div>
-            <h2>${c.title}</h2>
-            <figure>
-                <img class="photo"
-                     src="${filename}"
-                     alt="Recuerdo de Mirko y Jhumi">
-                <figcaption>${c.text}</figcaption>
-            </figure>
-        `;
-    }
+        <div class="controls">
 
-    scene.classList.remove("enter");
-    void scene.offsetWidth;
-    scene.classList.add("enter");
+            <button type="button"
+                    class="secondary"
+                    id="back"
+                    hidden>
+                ← Atrás
+            </button>
 
-    prev.hidden = step === 0;
+            <button type="button"
+                    class="primary"
+                    id="next">
+                Empezar nuestra historia →
+            </button>
 
-    next.textContent =
-        step === 0 ? "Empezar nuestra historia →" :
-        step === total - 2 ? "Un último mensaje →" :
-        step === total - 1 ? "Volver al inicio" :
-        "Siguiente recuerdo →";
-}
+        </div>
 
-next.addEventListener("click", () => {
-    step = step === total - 1 ? 0 : step + 1;
-    render();
-    window.scrollTo(0, 0);
-});
+        <div class="footer">
+            HECHO PARA JHUMI ♥
+        </div>
 
-prev.addEventListener("click", () => {
-    step = Math.max(0, step - 1);
-    render();
-    window.scrollTo(0, 0);
-});
+    </main>
 
-render();
-</script>
+    <script>
+
+        var memories = [
+
+            {
+                title: "Nuestro día en el circo",
+                text: "No estaba en nuestros planes ir al circo. Pero a veces los mejores recuerdos nacen de los planes inesperados.",
+                photo: "foto-01.jpg"
+            },
+
+            {
+                title: "Bajo las luces",
+                text: "Entre tantas luces, este momento se quedó conmigo. Me gusta recordar que estuvimos ahí juntos.",
+                photo: "foto-02.jpg"
+            },
+
+            {
+                title: "Otro recuerdo contigo",
+                text: "Hay momentos que vuelvo a mirar y me hacen sonreír. Este es uno de ellos.",
+                photo: "foto-03.jpg"
+            },
+
+            {
+                title: "Nuestras locuras",
+                text: "Me encanta que podamos divertirnos juntos y guardar hasta los momentos más simples.",
+                photo: "foto-04.jpg"
+            },
+
+            {
+                title: "Un instante nuestro",
+                text: "A veces no hacen falta muchas palabras. Basta con estar a tu lado.",
+                photo: "foto-05.jpg"
+            },
+
+            {
+                title: "Nuestro corazón",
+                text: "La vez que hicimos un corazón con nuestras manos. Me gustaría seguir creando recuerdos así contigo.",
+                photo: "foto-06.jpg"
+            },
+
+            {
+                title: "M y J",
+                text: "La primera vez que viniste a mi casa e hicimos estos cuadros. Nuestras manos dejaron su huella y ese detalle significa mucho para mí.",
+                photo: "foto-07.jpg"
+            },
+
+            {
+                title: "Y aquí estamos",
+                text: "Cada foto guarda un pedacito de nuestra historia. Y todavía tengo algo importante que decirte.",
+                photo: "foto-08.jpg"
+            }
+
+        ];
+
+        var step = 0;
+
+        var total = memories.length + 2;
+
+        var card = document.getElementById("card");
+        var next = document.getElementById("next");
+        var back = document.getElementById("back");
+
+        var counter = document.getElementById("counter");
+        var progress = document.getElementById("progress");
+
+
+        function updateProgress() {
+
+            counter.textContent =
+                (step + 1) + " / " + total;
+
+            progress.innerHTML = "";
+
+            for (var i = 0; i < total; i++) {
+
+                var segment = document.createElement("span");
+
+                if (i <= step) {
+                    segment.className = "active";
+                }
+
+                progress.appendChild(segment);
+            }
+
+        }
+
+
+        function render() {
+
+            updateProgress();
+
+            card.classList.remove("appear");
+
+            if (step === 0) {
+
+                card.innerHTML =
+                    '<div class="label">Una historia en Roma</div>' +
+                    '<div class="monogram">M &amp; J</div>' +
+                    '<h1>Para ti, Jhumi</h1>' +
+                    '<p>Hay momentos que merecen quedarse para siempre.</p>' +
+                    '<p>Hoy quiero recordar contigo algunos de los nuestros.</p>';
+
+            } else if (step === total - 1) {
+
+                card.innerHTML =
+                    '<div class="label">Altare della Patria</div>' +
+                    '<div class="heart">♥</div>' +
+                    '<h2>Solo falta una cosa…</h2>' +
+                    '<p class="final-message">' +
+                    'Jhumi, después de todas estas fotos y recuerdos, ' +
+                    'solo falta que te des la vuelta y me escuches.' +
+                    '</p>' +
+                    '<p class="signature">Con cariño, Mirko</p>';
+
+            } else {
+
+                var memory = memories[step - 1];
+
+                card.innerHTML = "";
+
+                var label = document.createElement("div");
+                label.className = "label";
+                label.textContent = "Recuerdo " + step;
+
+                var title = document.createElement("h2");
+                title.textContent = memory.title;
+
+                var frame = document.createElement("div");
+                frame.className = "photo-frame";
+
+                var image = document.createElement("img");
+                image.className = "photo";
+                image.src = memory.photo;
+                image.alt = memory.title;
+
+                var caption = document.createElement("p");
+                caption.className = "caption";
+                caption.textContent = memory.text;
+
+                frame.appendChild(image);
+
+                card.appendChild(label);
+                card.appendChild(title);
+                card.appendChild(frame);
+                card.appendChild(caption);
+
+            }
+
+            void card.offsetWidth;
+
+            card.classList.add("appear");
+
+            back.hidden = step === 0;
+
+            if (step === 0) {
+
+                next.textContent =
+                    "Empezar nuestra historia →";
+
+            } else if (step === total - 2) {
+
+                next.textContent =
+                    "Un último mensaje →";
+
+            } else if (step === total - 1) {
+
+                next.textContent =
+                    "Volver al inicio";
+
+            } else {
+
+                next.textContent =
+                    "Siguiente recuerdo →";
+
+            }
+
+        }
+
+
+        next.addEventListener("click", function() {
+
+            if (step === total - 1) {
+                step = 0;
+            } else {
+                step++;
+            }
+
+            render();
+
+            window.scrollTo(0, 0);
+
+        });
+
+
+        back.addEventListener("click", function() {
+
+            if (step > 0) {
+                step--;
+            }
+
+            render();
+
+            window.scrollTo(0, 0);
+
+        });
+
+
+        render();
+
+    </script>
+
 </body>
 </html>
