@@ -1,273 +1,360 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Para Jhumi · Una historia en Roma</title>
 
-    <title>Para Valentina ❤️</title>
+<style>
+* {
+    box-sizing: border-box;
+}
 
-    <link rel="stylesheet" href="style.css">
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Georgia, serif;
+    color: #fff1df;
+    background:
+        radial-gradient(ellipse at top right, #61344a, transparent 48%),
+        radial-gradient(ellipse at bottom left, #35305d, transparent 50%),
+        #100f20;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(1px 1px at 12% 17%, #fff5d8 90%, transparent),
+        radial-gradient(1.5px 1.5px at 61% 32%, #e8c68a 90%, transparent),
+        radial-gradient(1px 1px at 38% 78%, #fff5d8 90%, transparent);
+    background-size: 139px 173px, 211px 227px, 181px 199px;
+    opacity: .5;
+}
+
+main {
+    position: relative;
+    width: min(100%, 520px);
+    margin: auto;
+    padding: 20px 18px 26px;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    color: #e8c68a;
+    font: 11px Arial, sans-serif;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+}
+
+#progress {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 20px;
+}
+
+#progress span {
+    height: 3px;
+    flex: 1;
+    background: #ffffff25;
+    border-radius: 4px;
+}
+
+#progress .done {
+    background: #e8c68a;
+}
+
+article {
+    border: 1px solid #e8c68a45;
+    border-radius: 24px;
+    padding: 22px 18px;
+    background: #171426d9;
+    box-shadow: 0 16px 55px #0005;
+    text-align: center;
+    overflow: hidden;
+}
+
+.eyebrow {
+    font: 11px Arial, sans-serif;
+    letter-spacing: 3px;
+    color: #e8c68a;
+    text-transform: uppercase;
+}
+
+h1, h2 {
+    font-weight: normal;
+    line-height: 1.13;
+    color: #ffe1ad;
+    margin: 14px 0;
+}
+
+h1 {
+    font-size: clamp(38px, 11vw, 62px);
+}
+
+h2 {
+    font-size: clamp(27px, 7vw, 39px);
+}
+
+p {
+    font-size: 18px;
+    line-height: 1.55;
+    margin: 12px 0;
+}
+
+.monogram {
+    width: 96px;
+    height: 96px;
+    margin: 12px auto 20px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #e8c68a;
+    border-radius: 50%;
+    box-shadow:
+        0 0 34px #e8c68a30,
+        inset 0 0 22px #e8c68a25;
+    color: #e8c68a;
+    font-size: 34px;
+    font-style: italic;
+}
+
+figure {
+    margin: 15px 0 0;
+}
+
+.photo {
+    width: 100%;
+    height: min(49svh, 440px);
+    object-fit: contain;
+    display: block;
+    border-radius: 14px;
+    background: #0d0b16;
+}
+
+figcaption {
+    font-size: 16px;
+    color: #e5d6d3;
+    line-height: 1.5;
+    margin-top: 12px;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+button {
+    font: 15px Arial, sans-serif;
+    border: 1px solid #e8c68a80;
+    border-radius: 30px;
+    padding: 13px 18px;
+    cursor: pointer;
+    background: transparent;
+    color: #fff1df;
+}
+
+button.primary {
+    background: linear-gradient(120deg, #ffe2ae, #d9ac71);
+    color: #24172a;
+    font-weight: bold;
+    flex: 1;
+}
+
+button[hidden] {
+    display: none;
+}
+
+footer {
+    text-align: center;
+    font: 10px Arial, sans-serif;
+    letter-spacing: 2px;
+    color: #c5b5c3;
+    margin-top: 19px;
+}
+
+.enter {
+    animation: aparecer .6s ease both;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(9px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .enter {
+        animation: none;
+    }
+}
+</style>
 </head>
 
 <body>
+<main>
 
-    <!-- ========================= -->
-    <!-- MÚSICA -->
-    <!-- ========================= -->
+    <header>
+        <span>Roma · M &amp; J</span>
+        <span id="count"></span>
+    </header>
 
-    <audio id="backgroundMusic" loop>
-        <source src="music.mp3" type="audio/mpeg">
-    </audio>
+    <div id="progress"></div>
 
-    <button id="musicButton" class="music-button">
-        ♪
-    </button>
+    <article id="scene" aria-live="polite"></article>
 
+    <nav>
+        <button id="prev" type="button" hidden>← Atrás</button>
+        <button id="next" type="button" class="primary">
+            Empezar nuestra historia →
+        </button>
+    </nav>
 
-    <!-- ========================= -->
-    <!-- PANTALLA DE INICIO -->
-    <!-- ========================= -->
+    <footer>UN RECUERDO PARA JHUMI</footer>
 
-    <section id="intro" class="screen active">
+</main>
 
-        <div class="intro-content">
+<script>
+const chapters = [
+    {
+        title: "Un día entre tantos",
+        text: "A veces un día cualquiera termina convirtiéndose en un recuerdo especial.",
+        photo: 1
+    },
+    {
+        title: "Luces que compartimos",
+        text: "Entre tantas luces, este momento se quedó conmigo.",
+        photo: 2
+    },
+    {
+        title: "Un poquito más cerca",
+        text: "Me encanta recordar los instantes en los que simplemente estuvimos juntos.",
+        photo: 3
+    },
+    {
+        title: "Nuestras locuras",
+        text: "También me gustan esos momentos divertidos que solo nosotros entendemos.",
+        photo: 4
+    },
+    {
+        title: "Un instante nuestro",
+        text: "Hay recuerdos que no necesitan muchas palabras.",
+        photo: 5
+    },
+    {
+        title: "Un corazón entre los dos",
+        text: "Con nuestras manos dibujamos un corazón. Me gustaría seguir creando recuerdos contigo.",
+        photo: 6
+    },
+    {
+        title: "M y J",
+        text: "Nuestras manos dejaron su huella en estos cuadros. Para mí, ese detalle significa mucho.",
+        photo: 7
+    },
+    {
+        title: "Y aquí estamos",
+        text: "Después de tantas fotos y recuerdos, hay algo que todavía quiero decirte.",
+        photo: 8
+    }
+];
 
-            <div class="heart-main">❤️</div>
+const total = chapters.length + 2;
+let step = 0;
 
-            <h1>Para ti Amor</h1>
+const scene = document.getElementById("scene");
+const next = document.getElementById("next");
+const prev = document.getElementById("prev");
 
+function render() {
+    document.getElementById("count").textContent =
+        String(step + 1).padStart(2, "0") + " / " + total;
+
+    document.getElementById("progress").innerHTML =
+        Array.from({length: total}, (_, i) =>
+            '<span class="' + (i <= step ? 'done' : '') + '"></span>'
+        ).join("");
+
+    if (step === 0) {
+        scene.innerHTML = `
+            <div class="eyebrow">Una historia en Roma</div>
+            <div class="monogram">M &amp; J</div>
+            <h1>Para ti, Jhumi</h1>
             <p>
-                Hice algo pequeño para ti.
+                Quise guardar algunos de nuestros momentos
+                en un lugar especial.
+                Hoy quiero compartirlos contigo.
             </p>
-
-            <p class="intro-small">
-                Solo quiero que lo veas hasta el final.
-            </p>
-
-            <button id="startBtn" class="main-button">
-                Comenzar
-            </button>
-
-        </div>
-
-    </section>
-
-
-    <!-- ========================= -->
-    <!-- GUÍA -->
-    <!-- ========================= -->
-
-    <section id="guide" class="screen">
-
-        <div class="guide-content">
-
-            <div class="guide-star">★</div>
-
-            <h2>Hay algo para descubrir...</h2>
-
+        `;
+    } else if (step === total - 1) {
+        scene.innerHTML = `
+            <div class="eyebrow">Altare della Patria</div>
+            <div class="monogram">♥</div>
+            <h2>Solo falta una cosa…</h2>
             <p>
-                Hay cinco estrellas escondidas.
+                Jhumi, después de todas estas fotos
+                y recuerdos, solo falta que te des
+                la vuelta y me escuches.
             </p>
+        `;
+    } else {
+        const c = chapters[step - 1];
+        const filename =
+            "foto-" + String(c.photo).padStart(2, "0") + ".jpg";
 
-            <p>
-                Toca cada una para descubrir
-                lo que quiero decirte.
-            </p>
-
-            <button id="guideBtn" class="main-button">
-                Descubrir
-            </button>
-
-        </div>
-
-    </section>
-
-
-    <!-- ========================= -->
-    <!-- UNIVERSO -->
-    <!-- ========================= -->
-
-    <section id="universe" class="screen">
-
-        <div class="universe-title">
-
-            <p>
-                Hay cinco cosas que quería decirte...
-            </p>
-
-            <span>
-                Encuéntralas.
-            </span>
-
-        </div>
-
-
-        <!-- ESTRELLA 1 -->
-
-        <button
-            class="star star-1"
-            data-message="gracias"
-            aria-label="Estrella uno">
-            ★
-        </button>
-
-
-        <!-- ESTRELLA 2 -->
-
-        <button
-            class="star star-2"
-            data-message="admiracion"
-            aria-label="Estrella dos">
-            ★
-        </button>
-
-
-        <!-- ESTRELLA 3 -->
-
-        <button
-            class="star star-3"
-            data-message="recuerdo"
-            aria-label="Estrella tres">
-            ★
-        </button>
-
-
-        <!-- ESTRELLA 4 -->
-
-        <button
-            class="star star-4"
-            data-message="deseo"
-            aria-label="Estrella cuatro">
-            ★
-        </button>
-
-
-        <!-- ESTRELLA 5 -->
-
-        <button
-            class="star star-5"
-            data-message="futuro"
-            aria-label="Estrella cinco">
-            ★
-        </button>
-
-
-        <!-- MENSAJE CENTRAL -->
-
-        <div id="messageModal" class="message-modal hidden">
-
-            <div class="message-card">
-
-                <button id="closeModal" class="close-button">
-                    ×
-                </button>
-
-                <div id="modalStar" class="modal-star">
-                    ★
-                </div>
-
-                <h2 id="modalTitle">
-                    Título
-                </h2>
-
-                <p id="modalText">
-                    Mensaje
-                </p>
-
+        scene.innerHTML = `
+            <div class="eyebrow">
+                Recuerdo ${String(step).padStart(2, "0")}
             </div>
+            <h2>${c.title}</h2>
+            <figure>
+                <img class="photo"
+                     src="${filename}"
+                     alt="Recuerdo de Mirko y Jhumi">
+                <figcaption>${c.text}</figcaption>
+            </figure>
+        `;
+    }
 
-        </div>
+    scene.classList.remove("enter");
+    void scene.offsetWidth;
+    scene.classList.add("enter");
 
+    prev.hidden = step === 0;
 
-        <!-- PROGRESO -->
+    next.textContent =
+        step === 0 ? "Empezar nuestra historia →" :
+        step === total - 2 ? "Un último mensaje →" :
+        step === total - 1 ? "Volver al inicio" :
+        "Siguiente recuerdo →";
+}
 
-        <div class="progress-container">
+next.addEventListener("click", () => {
+    step = step === total - 1 ? 0 : step + 1;
+    render();
+    window.scrollTo(0, 0);
+});
 
-            <span id="progressText">
-                0 / 5
-            </span>
+prev.addEventListener("click", () => {
+    step = Math.max(0, step - 1);
+    render();
+    window.scrollTo(0, 0);
+});
 
-            <div class="progress-bar">
-
-                <div
-                    id="progressFill"
-                    class="progress-fill">
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- ========================= -->
-    <!-- PANTALLA FINAL -->
-    <!-- ========================= -->
-
-    <section id="finish" class="screen">
-
-        <div class="finish-content">
-
-            <div class="final-heart">
-                ❤️
-            </div>
-
-            <h2>
-                Hay algo más...
-            </h2>
-
-            <p>
-                Y esto es probablemente lo más importante.
-            </p>
-
-            <button id="finishBtn" class="main-button">
-                Continuar
-            </button>
-
-        </div>
-
-    </section>
-
-
-    <!-- ========================= -->
-    <!-- CARTA -->
-    <!-- ========================= -->
-
-    <section id="letter" class="screen">
-
-        <div class="letter-container">
-
-            <div class="letter-paper">
-
-                <div class="letter-decoration">
-                    ♡
-                </div>
-
-                <h2>
-                    Valentina
-                </h2>
-
-                <div
-                    id="letterText"
-                    class="letter-text">
-                </div>
-
-                <div
-                    id="signature"
-                    class="signature hidden">
-                    Con cariño,<br>
-                    Mirko ❤️
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <script src="script.js"></script>
-
+render();
+</script>
 </body>
 </html>
